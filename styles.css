@@ -391,8 +391,8 @@ body {
   background: var(--surface-hover);
 }
 
-.topbar-add,
-.mobile-only-btn {
+.topbar-actions .topbar-add,
+.topbar-actions .mobile-only-btn {
   display: none;
 }
 
@@ -693,15 +693,16 @@ body {
 
 .donut-layout {
   display: grid;
-  grid-template-columns: 168px minmax(0, 1fr);
-  align-items: center;
-  gap: 18px;
+  grid-template-columns: 1fr;
+  justify-items: center;
+  gap: 14px;
 }
 
 .donut-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 4px;
+  width: 100%;
   min-width: 0;
 }
 

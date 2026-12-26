@@ -1023,7 +1023,12 @@
               </tr>
             </thead>
             <tbody>
-              ${[...series12].reverse().filter(m => m.income > 0 || m.expense > 0).map(m => `
+              ${(() => {
+                const rows = [...series12].reverse().filter(m => m.income > 0 || m.expense > 0);
+                if (rows.length === 0) {
+                  return `<tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:28px 12px;">Henüz işlem kaydı bulunmuyor.</td></tr>`;
+                }
+                return rows.map(m => `
                 <tr>
                   <td><strong>${esc(m.fullLabel)}</strong></td>
                   <td class="num-col" style="color:var(--income)">${fmt(m.income)}</td>
@@ -1031,7 +1036,8 @@
                   <td class="num-col" style="font-weight:600;color:${m.net >= 0 ? "var(--primary)" : "var(--danger)"}">${fmt(m.net, { showPlus: true })}</td>
                   <td class="num-col">%${fmtNum(m.savingsRate)}</td>
                 </tr>
-              `).join("")}
+              `).join("");
+              })()}
             </tbody>
           </table>
         </div>

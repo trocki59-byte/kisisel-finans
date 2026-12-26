@@ -5,7 +5,7 @@
 (function (global) {
   "use strict";
 
-  const STORAGE_KEY = "kasa_finans_v1";
+  const STORAGE_KEY = "kasa_finans_v2";
 
   const CURRENCIES = {
     TRY: { code: "TRY", symbol: "₺", locale: "tr-TR", label: "Türk Lirası (₺)" },
@@ -238,8 +238,10 @@
         privacyMode: false
       },
       accounts: [
-        { id: "acc_main", name: "Ana Banka Hesabı", type: "bank", initialBalance: 0, institution: "" },
-        { id: "acc_cash", name: "Nakit Cüzdan", type: "cash", initialBalance: 0, institution: "" }
+        { id: "acc_bank", name: "Ana Banka Hesabı", type: "bank", initialBalance: 0, institution: "" },
+        { id: "acc_cash", name: "Nakit Cüzdan", type: "cash", initialBalance: 0, institution: "" },
+        { id: "acc_card", name: "Kredi Kartı", type: "credit", initialBalance: 0, institution: "" },
+        { id: "acc_savings", name: "Birikim Hesabı", type: "savings", initialBalance: 0, institution: "" }
       ],
       transactions: [],
       budgets: {},
@@ -251,9 +253,9 @@
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) {
-        const seeded = buildSampleData();
-        saveState(seeded);
-        return seeded;
+        const empty = createEmptyData();
+        saveState(empty);
+        return empty;
       }
       const parsed = JSON.parse(raw);
       if (!parsed || !Array.isArray(parsed.transactions) || !Array.isArray(parsed.accounts)) {
@@ -272,9 +274,9 @@
         goals: Array.isArray(parsed.goals) ? parsed.goals : []
       };
     } catch {
-      const seeded = buildSampleData();
-      saveState(seeded);
-      return seeded;
+      const empty = createEmptyData();
+      saveState(empty);
+      return empty;
     }
   }
 

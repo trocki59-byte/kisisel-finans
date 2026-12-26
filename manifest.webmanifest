@@ -1,0 +1,17 @@
+{
+  "name": "Kasa — Kişisel Finans Yönetimi",
+  "short_name": "Kasa",
+  "description": "Gelir, gider, bütçe, hesap ve birikim hedeflerinizi tarayıcınızda güvenle takip edin.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6f6f3",
+  "theme_color": "#0f766e",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
